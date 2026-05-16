@@ -1,0 +1,28 @@
+[package]
+name = "panda-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Command-line entrypoint for the PANDA engine. Useful for testing and CI."
+
+[[bin]]
+name = "panda"
+path = "src/main.rs"
+
+[dependencies]
+panda-core = { workspace = true }
+panda-deploy = { workspace = true }
+panda-archive = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true, features = ["derive", "env"] }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+walkdir = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

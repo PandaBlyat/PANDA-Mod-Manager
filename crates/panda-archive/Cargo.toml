@@ -1,0 +1,20 @@
+[package]
+name = "panda-archive"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Archive extraction and gamedata structure detection."
+
+[dependencies]
+panda-core = { workspace = true }
+thiserror = { workspace = true }
+zip = { version = "2", default-features = false, features = ["deflate", "deflate64", "bzip2"] }
+sevenz-rust2 = "0.13"
+walkdir = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
