@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/panda-core",
+    "crates/panda-deploy",
+    "crates/panda-archive",
+    "crates/panda-ltx",
+    "crates/panda-cli",
+]
+# src-tauri is excluded from the default workspace because it pulls in
+# webkit2gtk system deps on Linux that aren't needed for the engine crates.
+# Build it explicitly via `cargo tauri` from src-tauri/.
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+repository = "https://github.com/PandaBlyat/panda-mod-manager"
+authors = ["PANDA contributors"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+sha2 = "0.10"
+hex = "0.4"
+walkdir = "2"
+tempfile = "3"
+
+panda-core = { path = "crates/panda-core" }
+panda-deploy = { path = "crates/panda-deploy" }
+panda-archive = { path = "crates/panda-archive" }
+panda-ltx = { path = "crates/panda-ltx" }
+
+clap = { version = "4", features = ["derive"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
